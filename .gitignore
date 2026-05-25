@@ -11,3 +11,15 @@ build/
 .venv/
 venv/
 .DS_Store
+paper/
+nv_report.*
+.[c]laude/
+.[c]odex/
+*.aux
+*.bbl
+*.blg
+*.fdb_latexmk
+*.fls
+*.log
+*.out
+*.synctex.gz

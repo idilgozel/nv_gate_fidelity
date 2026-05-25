@@ -37,6 +37,19 @@ def blp_measure(D_values: Sequence[float]) -> float:
     return float(np.sum(np.clip(diffs, 0.0, None)))
 
 
+def blp_for_params(
+    params: ModelParams,
+    N: int,
+    tau_max: float,
+    n_tau: int,
+) -> float:
+    H = build_H(N, params)
+    taus = np.linspace(0.0, tau_max, n_tau)
+    bath0 = basis(2, 0)
+    D = [trace_distance_pair(H, float(t), N, bath_state=bath0) for t in taus]
+    return blp_measure(D)
+
+
 def _six_axis_states() -> list[Qobj]:
     plus_i = (basis(2, 0) + 1j * basis(2, 1)).unit()
     minus_i = (basis(2, 0) - 1j * basis(2, 1)).unit()
